@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adri Fans - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Adri Fans Dashboard</h1>
+        <button id="addBtn">+</button>
+        <div id="uploadForm" style="display: none;">
+            <h2>Upload Content</h2>
+            <form id="contentForm">
+                <label for="image">Image:</label>
+                <input type="file" id="image" accept="image/*" required>
+                <label for="story">Story (optional, not uploaded):</label>
+                <textarea id="story" placeholder="Enter story here..."></textarea>
+                <button type="submit">Upload Image</button>
+            </form>
+            <p id="uploadStatus"></p>
+        </div>
+        <div id="uploads">
+            <h2>Your Uploads</h2>
+            <div id="imageList"></div>
+        </div>
+    </div>
+    <script>
+        document.getElementById('addBtn').addEventListener('click', function() {
+            document.getElementById('uploadForm').style.display = 'block';
+        });
+
+        document.getElementById('contentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const file = document.getElementById('image').files[0];
+            if (file) {
+                // Simulate upload (in real app, send to server)
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.style.maxWidth = '200px';
+                    document.getElementById('imageList').appendChild(img);
+                    document.getElementById('uploadStatus').textContent = 'Image uploaded successfully!';
+                };
+                reader.readAsDataURL(file);
+            } else {
+                document.getElementById('uploadStatus').textContent = 'Please select an image.';
+            }
+            // Note: Story is not processed/uploaded as per your spec
+        });
+    </script>
+</body>
+</html>
